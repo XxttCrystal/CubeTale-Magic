@@ -1,0 +1,10 @@
+{
+  "spell": "cube_magic_content:fire_domain",
+  "page": "cube_magic_content:sea_of_fire",
+  "x": 1,
+  "y": 0,
+  "parents": [
+    "cube_magic_content:fireball"
+  ],
+  "requirement": "cube_magic_content:study/fire_domain"
+}

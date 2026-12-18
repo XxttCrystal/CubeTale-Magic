@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mixins]]
+config = "cube_magic_content.mixins.json"
+
+[[mods]]
+modId = "${content_mod_id}"
+version = "${content_mod_version}"
+displayName = "方块传说魔法"
+description = '''
+CubeTale magic content: spells and other gameplay content built on CubeTaleMagicLib.
+'''
+
+[[dependencies.${content_mod_id}]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neo_version},21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${content_mod_id}]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.${content_mod_id}]]
+modId = "${mod_id}"
+type = "required"
+versionRange = "[${mod_version},)"
+ordering = "AFTER"
+side = "BOTH"

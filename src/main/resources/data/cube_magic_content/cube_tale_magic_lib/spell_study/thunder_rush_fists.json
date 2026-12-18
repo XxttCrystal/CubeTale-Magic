@@ -1,0 +1,10 @@
+{
+  "spell": "cube_magic_content:thunder_rush_fists",
+  "page": "cube_magic_content:thunder_punishment",
+  "x": 0,
+  "y": 0,
+  "parents": [
+    "cube_magic_content:magic_missile"
+  ],
+  "requirement": "cube_magic_content:study/thunder_rush_fists"
+}

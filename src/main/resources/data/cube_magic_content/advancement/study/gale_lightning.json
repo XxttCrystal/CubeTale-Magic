@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "swiftness_ii": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:speed": {
+            "amplifier": { "min": 1, "max": 1 }
+          }
+        }
+      }
+    }
+  }
+}

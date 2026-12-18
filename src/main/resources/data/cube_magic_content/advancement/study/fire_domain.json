@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "fire_resistance": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:fire_resistance": {}
+        }
+      }
+    },
+    "blaze_kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:blaze"
+        }
+      }
+    }
+  },
+  "requirements": [
+    ["fire_resistance"],
+    ["blaze_kill"]
+  ]
+}

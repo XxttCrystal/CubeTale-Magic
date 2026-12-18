@@ -1,0 +1,8 @@
+{
+  "spell": "cube_magic_content:earthquake",
+  "page": "cube_magic_content:earth",
+  "x": 1,
+  "y": 0,
+  "parents": ["cube_magic_content:earth_rift"],
+  "requirement": "cube_magic_content:study/earthquake"
+}

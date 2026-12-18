@@ -1,0 +1,7 @@
+{
+  "spell": "cube_magic_content:healing",
+  "page": "cube_magic_content:natural_affinity",
+  "x": -1,
+  "y": 0,
+  "requirement": "cube_magic_content:study/healing"
+}

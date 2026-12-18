@@ -1,0 +1,7 @@
+{
+  "spell": "cube_magic_content:domain_suppression",
+  "page": "cube_magic_content:wind",
+  "x": 0,
+  "y": 0,
+  "requirement": "cube_magic_content:study/domain_suppression"
+}

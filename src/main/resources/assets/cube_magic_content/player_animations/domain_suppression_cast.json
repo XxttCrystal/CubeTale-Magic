@@ -1,0 +1,58 @@
+{
+  "length": 12,
+  "fade_in": 0,
+  "fade_out": 7,
+  "bones": {
+    "main_arm": {
+      "follow_pitch": true,
+      "follow_yaw": true,
+      "keyframes": [
+        {"tick": 0, "rotation": [-150, 0, -22], "position": [0, -1, 0]},
+        {"tick": 3, "rotation": [-74, -8, 0], "position": [0, 0.5, -1.5], "easing": "ease_in"},
+        {"tick": 5, "rotation": [-70, -8, 0], "position": [0, 0.5, -1.2]},
+        {"tick": 12, "rotation": [-78, -6, 0], "position": [0, 0, -0.5], "easing": "ease_in_out"}
+      ]
+    },
+    "off_arm": {
+      "follow_pitch": true,
+      "follow_yaw": true,
+      "keyframes": [
+        {"tick": 0, "rotation": [-150, 0, 22], "position": [0, -1, 0]},
+        {"tick": 3, "rotation": [-74, 8, 0], "position": [0, 0.5, -1.5], "easing": "ease_in"},
+        {"tick": 5, "rotation": [-70, 8, 0], "position": [0, 0.5, -1.2]},
+        {"tick": 12, "rotation": [-78, 6, 0], "position": [0, 0, -0.5], "easing": "ease_in_out"}
+      ]
+    },
+    "body": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [8, 0, 0], "position": [0, 0, 0], "easing": "ease_in"},
+        {"tick": 12, "rotation": [3, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "right_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in"},
+        {"tick": 12, "rotation": [0, 0, 0], "position": [0, 0, 0.628], "easing": "ease_in_out"}
+      ]
+    },
+    "left_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in"},
+        {"tick": 12, "rotation": [0, 0, 0], "position": [0, 0, 0.628], "easing": "ease_in_out"}
+      ]
+    }
+  },
+  "first_person": {
+    "main_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [16, 0, 0], "position": [-0.1, 0.18, -0.04]},
+        {"tick": 3, "rotation": [-20, 0, 0], "position": [-0.16, 0.04, -0.48], "easing": "ease_in"},
+        {"tick": 5, "rotation": [-18, 0, 0], "position": [-0.15, 0.05, -0.44]},
+        {"tick": 12, "rotation": [0, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    }
+  }
+}

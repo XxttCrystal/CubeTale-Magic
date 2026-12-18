@@ -1,0 +1,39 @@
+# Gradle and Java build outputs
+.gradle/
+build/
+out/
+bin/
+/src/generated/resources/.cache/
+/content/src/generated/resources/.cache/
+*.class
+hs_err_pid*
+replay_pid*
+
+# Development game instances, worlds and logs
+/run/
+/runs/
+/logs/
+/crash-reports/
+
+# Local editor state
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Machine-specific configuration and temporary references
+/local.properties
+/.local/
+/.tmp/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.bak
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

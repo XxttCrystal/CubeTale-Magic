@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "iron_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "minecraft:iron_sword" }
+        ]
+      }
+    }
+  }
+}

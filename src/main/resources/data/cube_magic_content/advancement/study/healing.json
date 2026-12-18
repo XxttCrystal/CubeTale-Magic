@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "eat_food": {
+      "trigger": "cube_tale_magic_lib:consume_food"
+    }
+  }
+}

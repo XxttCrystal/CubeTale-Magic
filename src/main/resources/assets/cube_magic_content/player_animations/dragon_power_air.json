@@ -1,0 +1,77 @@
+{
+  "length": 40,
+  "fade_in": 3,
+  "fade_out": 4,
+  "bones": {
+    "body": {
+      "keyframes": [
+        {"tick": 0, "rotation": [10.2, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 3, "rotation": [21.76, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 6, "rotation": [34, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 22, "rotation": [28.56, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [34, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "head": {
+      "keyframes": [
+        {"tick": 0, "rotation": [1.5, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 3, "rotation": [12, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 6, "rotation": [21, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 22, "rotation": [15, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [21, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "main_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-15, 8, 12], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [-85, 20, 45], "position": [0, 0, 0], "easing": "ease_in"},
+        {"tick": 6, "rotation": [-65, -48, -12], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 22, "rotation": [-57, -48, -11.04], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [-65, -48, -12], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "right_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-14.4, 2.1, 1.5], "position": [0, -0.19, 2.125], "easing": "ease_in_out"},
+        {"tick": 3, "rotation": [-30.72, 4.48, 3.2], "position": [0, -0.855, 4.449], "easing": "ease_in_out"},
+        {"tick": 6, "rotation": [-48, 7, 5], "position": [0, -2.052, 6.71], "easing": "ease_in_out"},
+        {"tick": 22, "rotation": [-40.32, 5.88, 4.2], "position": [0, -1.46, 5.737], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [-48, 7, 5], "position": [0, -2.052, 6.71], "easing": "ease_in_out"}
+      ]
+    },
+    "off_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-15, -8, -12], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [-85, -20, -45], "position": [0, 0, 0], "easing": "ease_in"},
+        {"tick": 6, "rotation": [-65, 48, 12], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 22, "rotation": [-57, 48, 11.04], "position": [0, 0, 0], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [-65, 48, 12], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "left_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-14.4, -2.1, -1.5], "position": [0, -0.19, 2.125], "easing": "ease_in_out"},
+        {"tick": 3, "rotation": [-30.72, -4.48, -3.2], "position": [0, -0.855, 4.449], "easing": "ease_in_out"},
+        {"tick": 6, "rotation": [-48, -7, -5], "position": [0, -2.052, 6.71], "easing": "ease_in_out"},
+        {"tick": 22, "rotation": [-40.32, -5.88, -4.2], "position": [0, -1.46, 5.737], "easing": "ease_in_out"},
+        {"tick": 40, "rotation": [-48, -7, -5], "position": [0, -2.052, 6.71], "easing": "ease_in_out"}
+      ]
+    }
+  },
+  "first_person": {
+    "main_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 0]},
+        {"tick": 6, "rotation": [-12, 18, -14], "position": [-0.12, -0.16, -0.08], "easing": "ease_out"},
+        {"tick": 40, "rotation": [-7, 18, -14], "position": [-0.12, -0.185, -0.08], "easing": "ease_in_out"}
+      ]
+    },
+    "off_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 0]},
+        {"tick": 6, "rotation": [-12, 18, -14], "position": [-0.12, -0.16, -0.08], "easing": "ease_out"},
+        {"tick": 40, "rotation": [-7, 18, -14], "position": [-0.12, -0.185, -0.08], "easing": "ease_in_out"}
+      ]
+    }
+  }
+}

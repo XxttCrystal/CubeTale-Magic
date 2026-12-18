@@ -1,0 +1,53 @@
+{
+  "length": 10,
+  "fade_in": 0,
+  "fade_out": 6,
+  "bones": {
+    "main_arm": {
+      "follow_pitch": true,
+      "follow_yaw": true,
+      "keyframes": [
+        {"tick": 0, "rotation": [-96, -6, 0], "position": [0, 0, -2]},
+        {"tick": 2, "rotation": [-92, -4, 0], "position": [0, 0, -1.5], "easing": "ease_out"},
+        {"tick": 10, "rotation": [-84, 0, 0], "position": [0, 0, -0.5], "easing": "ease_in_out"}
+      ]
+    },
+    "off_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [62, 0, -18], "position": [0, 0, 0]},
+        {"tick": 2, "rotation": [58, 0, -16], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 10, "rotation": [36, 0, -10], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "body": {
+      "keyframes": [
+        {"tick": 0, "rotation": [22, 0, 0], "position": [0, 0, 0]},
+        {"tick": 2, "rotation": [20, 0, 0], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 10, "rotation": [8, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "right_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 4.495]},
+        {"tick": 2, "rotation": [0, 0, 0], "position": [0, 0, 4.104], "easing": "ease_out"},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in_out"}
+      ]
+    },
+    "left_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, 4.495]},
+        {"tick": 2, "rotation": [0, 0, 0], "position": [0, 0, 4.104], "easing": "ease_out"},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in_out"}
+      ]
+    }
+  },
+  "first_person": {
+    "main_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-14, 0, 0], "position": [-0.18, 0.18, -0.6]},
+        {"tick": 2, "rotation": [-12, 0, 0], "position": [-0.16, 0.16, -0.54], "easing": "ease_out"},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    }
+  }
+}

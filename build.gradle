@@ -1,0 +1,451 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+// 方块传说魔法：实际魔法内容。底层可复用逻辑写在根工程的魔法库（cube_tale_magic_lib），本 Mod 只做内容注册。
+version = content_mod_version
+group = content_mod_group_id
+
+// Reuse the workspace's ignored download cache; clean checkouts use the official repositories.
+def workspaceCache = repositories.maven {
+    name = 'WorkspaceDownloadCache'
+    url = uri(rootProject.file('.local/maven'))
+}
+repositories.remove(workspaceCache)
+repositories.addFirst(workspaceCache)
+
+repositories {
+    // Curios (accessory slots), required by the magic library: https://maven.theillusivec4.top/
+    maven {
+        name = 'Curios'
+        url = uri('https://maven.theillusivec4.top/')
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+}
+
+def magicLib = project(':')
+def balanceOnly = providers.gradleProperty('spellBalanceOnly').map { it.toBoolean() }.getOrElse(false)
+def earthRiftOnly = providers.gradleProperty('earthRiftOnly').map { it.toBoolean() }.getOrElse(false)
+def earthquakeOnly = providers.gradleProperty('earthquakeOnly').map { it.toBoolean() }.getOrElse(false)
+def contentSmokeDir = rootProject.file(earthquakeOnly ? 'runs/earthquake' : earthRiftOnly ? 'runs/earth-rift' : balanceOnly ? 'runs/spell-balance' : 'runs/content-smoke')
+
+dependencies {
+    // The magic library is a required dependency; dev runs load it from its own source set below.
+    implementation magicLib
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+}
+
+apply from: rootProject.file('gradle/integration-mods.gradle')
+
+base {
+    archivesName = content_mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+sourceSets.main.resources {
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+    exclude '**/*.bbmodel'
+}
+
+// Development smoke test of the content spells; never part of the release JAR.
+sourceSets {
+    smokeTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations.smokeTestImplementation.extendsFrom configurations.implementation
+configurations.smokeTestRuntimeOnly.extendsFrom configurations.runtimeOnly
+configurations.smokeTestCompileOnly.extendsFrom configurations.compileOnly
+
+dependencies {
+    smokeTestCompileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+}
+
+neoForge {
+    version = project.neo_version
+
+    mods {
+        "${content_mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}" {
+            sourceSet magicLib.sourceSets.main
+        }
+        cube_magic_content_smoke {
+            sourceSet sourceSets.smokeTest
+        }
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = rootProject.file('runs/content-client')
+        }
+        server {
+            server()
+            gameDirectory = rootProject.file('runs/content-server')
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            gameDirectory = rootProject.file('runs/content-data')
+            programArguments.addAll '--mod', project.content_mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
+        contentSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = contentSmokeDir
+            systemProperty 'cmc.spellBalanceOnly', balanceOnly.toString()
+            systemProperty 'cmc.earthRiftOnly', earthRiftOnly.toString()
+            systemProperty 'cmc.earthquakeOnly', earthquakeOnly.toString()
+            systemProperty 'cmc.contentSmoke', 'true'
+        }
+        // Focused check of the 花之绽放 flower model and the library shockwave effect.
+        bloomSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/bloom-smoke')
+            systemProperty 'cmc.bloomSmoke', 'true'
+        }
+        lifeBloomSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/life-bloom-smoke')
+            systemProperty 'cmc.lifeBloomSmoke', 'true'
+        }
+        domainSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/domain-smoke')
+            systemProperty 'cmc.domainSmoke', 'true'
+        }
+        // Focused check of the spell bar position, scroll modifier key, wheel movement, chain switching and observatory links.
+        uiSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/ui-smoke')
+            systemProperty 'cmc.uiSmoke', 'true'
+        }
+        // Observatory directory only: category/member layout, learning colours, navigation and scrolling.
+        observatoryDirectorySmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/observatory-directory-smoke')
+            systemProperty 'cmc.observatoryDirectorySmoke', 'true'
+            programArguments.addAll '--width', '1600', '--height', '1000'
+        }
+        // JEI only: automatic spell ingredients, focused source/use pages and embedded page input.
+        jeiSpellSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/jei-spell-smoke')
+            systemProperty 'cmc.jeiSpellSmoke', 'true'
+            programArguments.addAll '--width', '1600', '--height', '1000'
+        }
+        // Focused check of the training dummy: settlement, timing, modes, death rebuild, GUI and wobble.
+        dummySmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/dummy-smoke')
+            systemProperty 'cmc.dummySmoke', 'true'
+        }
+        // Only 疾风掣电: registration, learning, acceleration, safe dash, damage and visual preview.
+        galeLightningSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/gale-lightning-smoke')
+            systemProperty 'cmc.galeLightningSmoke', 'true'
+        }
+        // Only 环绕飞剑: chant, iron-sword learning, orbit, real hits, enchantments, persistence and visuals.
+        orbitingSwordsSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/orbiting-swords-smoke')
+            systemProperty 'cmc.orbitingSwordsSmoke', 'true'
+        }
+        // Only the cast animations of 领域压制, 生命绽放, 环绕飞剑 and 疾风掣电: loading, phase playback and screenshots.
+        spellAnimationSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/spell-animation-smoke')
+            systemProperty 'cmc.spellAnimationSmoke', 'true'
+        }
+        // Only Ripple: terrain, Wet, channel lifecycle, registered spell, real damage and rendered wavefronts.
+        rippleSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/ripple-smoke')
+            systemProperty 'cmc.rippleSmoke', 'true'
+        }
+        // Only Wet: fire conversion, normal damage settlement, extinguishing and dripping-water particles.
+        wetSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/wet-smoke')
+            systemProperty 'cmc.wetSmoke', 'true'
+        }
+        // Only Lightning Judgment and its new learning/visual primitives.
+        lightningJudgmentSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/lightning-judgment-smoke')
+            systemProperty 'cmc.lightningJudgmentSmoke', 'true'
+            programArguments.addAll '--width', '1280', '--height', '800'
+        }
+        // Only Healing: self-heal, chant, resources, food learning and native effects.
+        healingSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/healing-smoke')
+            systemProperty 'cmc.healingSmoke', 'true'
+            programArguments.addAll '--width', '1280', '--height', '800'
+        }
+        // Only Fire Domain: both forms, real spell pipeline, B-key protocol, persistent areas and visual snapshots.
+        fireDomainSmokeClient {
+            client()
+            sourceSet = sourceSets.smokeTest
+            gameDirectory = rootProject.file('runs/fire-domain-smoke')
+            systemProperty 'cmc.fireDomainSmoke', 'true'
+            systemProperty 'cmc.fireDomainVisualOnly', providers.gradleProperty('fireDomainVisualOnly').getOrElse('false')
+            programArguments.addAll '--width', '1280', '--height', '1000'
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+            def libMod = project.neoForge.mods.getByName(project.mod_id)
+            def contentMod = project.neoForge.mods.getByName(project.content_mod_id)
+            def smokeMod = project.neoForge.mods.getByName('cube_magic_content_smoke')
+            loadedMods = name.toLowerCase().contains('smoke') ? [libMod, contentMod, smokeMod] : [libMod, contentMod]
+        }
+    }
+}
+
+neoForge.addModdingDependenciesTo(sourceSets.smokeTest)
+
+def fireDomainSmokeReport = rootProject.file(providers.gradleProperty('fireDomainVisualOnly').getOrElse('false').toBoolean()
+        ? 'runs/fire-domain-smoke/fire-domain-visual-report.json' : 'runs/fire-domain-smoke/fire-domain-smoke-report.json')
+tasks.named('runFireDomainSmokeClient').configure {
+    doFirst { fireDomainSmokeReport.delete() }
+    doLast {
+        if (!fireDomainSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${fireDomainSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(fireDomainSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${fireDomainSmokeReport}")
+        logger.lifecycle("Fire domain smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def judgmentSmokeReport = rootProject.file('runs/lightning-judgment-smoke/lightning-judgment-smoke-report.json')
+tasks.named('runLightningJudgmentSmokeClient').configure {
+    doFirst { judgmentSmokeReport.delete() }
+    doLast {
+        if (!judgmentSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${judgmentSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(judgmentSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${judgmentSmokeReport}")
+        logger.lifecycle("Lightning judgment smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def healingSmokeReport = rootProject.file('runs/healing-smoke/healing-smoke-report.json')
+tasks.named('runHealingSmokeClient').configure {
+    doFirst { healingSmokeReport.delete() }
+    doLast {
+        if (!healingSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${healingSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(healingSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${healingSmokeReport}")
+        logger.lifecycle("Healing smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def rippleSmokeReport = rootProject.file('runs/ripple-smoke/ripple-smoke-report.json')
+tasks.named('runRippleSmokeClient').configure {
+    doFirst { rippleSmokeReport.delete() }
+    doLast {
+        if (!rippleSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${rippleSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(rippleSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${rippleSmokeReport}")
+        logger.lifecycle("Ripple smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def wetSmokeReport = rootProject.file('runs/wet-smoke/wet-smoke-report.json')
+tasks.named('runWetSmokeClient').configure {
+    doFirst { wetSmokeReport.delete() }
+    doLast {
+        if (!wetSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${wetSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(wetSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${wetSmokeReport}")
+        logger.lifecycle("Wet smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def contentSmokeReport = new File(contentSmokeDir, 'content-smoke-report.json')
+tasks.named('runContentSmokeClient').configure {
+    doFirst { contentSmokeReport.delete() }
+    doLast {
+        if (!contentSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${contentSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(contentSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${contentSmokeReport}")
+        logger.lifecycle("Smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def bloomSmokeReport = rootProject.file('runs/bloom-smoke/bloom-smoke-report.json')
+tasks.named('runBloomSmokeClient').configure {
+    doFirst { bloomSmokeReport.delete() }
+    doLast {
+        if (!bloomSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${bloomSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(bloomSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${bloomSmokeReport}")
+        logger.lifecycle("Smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def lifeBloomSmokeReport = rootProject.file('runs/life-bloom-smoke/life-bloom-smoke-report.json')
+tasks.named('runLifeBloomSmokeClient').configure {
+    doFirst { lifeBloomSmokeReport.delete() }
+    doLast {
+        if (!lifeBloomSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${lifeBloomSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(lifeBloomSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${lifeBloomSmokeReport}")
+        logger.lifecycle("Life Bloom smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def uiSmokeReport = rootProject.file('runs/ui-smoke/ui-smoke-report.json')
+tasks.named('runUiSmokeClient').configure {
+    doFirst { uiSmokeReport.delete() }
+    doLast {
+        if (!uiSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${uiSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(uiSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${uiSmokeReport}")
+        logger.lifecycle("Smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def observatoryDirectorySmokeReport = rootProject.file('runs/observatory-directory-smoke/observatory-directory-smoke-report.json')
+tasks.named('runObservatoryDirectorySmokeClient').configure {
+    doFirst { observatoryDirectorySmokeReport.delete() }
+    doLast {
+        if (!observatoryDirectorySmokeReport.isFile()) throw new GradleException("Missing smoke report: ${observatoryDirectorySmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(observatoryDirectorySmokeReport)
+        if (report.status != 'passed') throw new GradleException("Observatory directory smoke failed: ${observatoryDirectorySmokeReport}")
+        logger.lifecycle("Observatory directory smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def jeiSpellSmokeReport = rootProject.file('runs/jei-spell-smoke/jei-spell-smoke-report.json')
+tasks.named('runJeiSpellSmokeClient').configure {
+    doFirst { jeiSpellSmokeReport.delete() }
+    doLast {
+        if (!jeiSpellSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${jeiSpellSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(jeiSpellSmokeReport)
+        if (report.status != 'passed') throw new GradleException("JEI spell smoke failed: ${jeiSpellSmokeReport}")
+        logger.lifecycle("JEI spell smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def domainSmokeReport = rootProject.file('runs/domain-smoke/domain-smoke-report.json')
+tasks.named('runDomainSmokeClient').configure {
+    doFirst { domainSmokeReport.delete() }
+    doLast {
+        if (!domainSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${domainSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(domainSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${domainSmokeReport}")
+        logger.lifecycle("Domain smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    def propertiesToExpand = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            content_mod_id         : content_mod_id,
+            content_mod_version    : content_mod_version,
+            mod_id                 : mod_id,
+            mod_version            : mod_version,
+            mod_license            : mod_license
+    ]
+    inputs.properties propertiesToExpand
+    expand propertiesToExpand
+    filteringCharset = 'UTF-8'
+    from 'src/main/templates'
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+def dummySmokeReport = rootProject.file('runs/dummy-smoke/dummy-smoke-report.json')
+tasks.named('runDummySmokeClient').configure {
+    doFirst { dummySmokeReport.delete() }
+    doLast {
+        if (!dummySmokeReport.isFile()) throw new GradleException("Missing smoke report: ${dummySmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(dummySmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${dummySmokeReport}")
+        logger.lifecycle("Training dummy smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def galeLightningSmokeReport = rootProject.file('runs/gale-lightning-smoke/gale-lightning-smoke-report.json')
+tasks.named('runGaleLightningSmokeClient').configure {
+    doFirst { galeLightningSmokeReport.delete() }
+    doLast {
+        if (!galeLightningSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${galeLightningSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(galeLightningSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${galeLightningSmokeReport}")
+        logger.lifecycle("Gale Lightning smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def orbitingSwordsSmokeReport = rootProject.file('runs/orbiting-swords-smoke/orbiting-swords-smoke-report.json')
+tasks.named('runOrbitingSwordsSmokeClient').configure {
+    doFirst { orbitingSwordsSmokeReport.delete() }
+    doLast {
+        if (!orbitingSwordsSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${orbitingSwordsSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(orbitingSwordsSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${orbitingSwordsSmokeReport}")
+        logger.lifecycle("Orbiting Swords smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+def spellAnimationSmokeReport = rootProject.file('runs/spell-animation-smoke/spell-animation-smoke-report.json')
+tasks.named('runSpellAnimationSmokeClient').configure {
+    doFirst { spellAnimationSmokeReport.delete() }
+    doLast {
+        if (!spellAnimationSmokeReport.isFile()) throw new GradleException("Missing smoke report: ${spellAnimationSmokeReport}")
+        def report = new groovy.json.JsonSlurper().parse(spellAnimationSmokeReport)
+        if (report.status != 'passed') throw new GradleException("Smoke failed: ${spellAnimationSmokeReport}")
+        logger.lifecycle("Spell animation smoke passed: ${report.checks.size()} checks")
+    }
+}
+
+// Targeted offline geometry check; starts no Minecraft client or server.
+tasks.register('checkDragonClawGeometry', JavaExec) {
+    group = 'verification'
+    description = 'Checks dragon claw spread, range, damage ratios and swept hit boxes without starting Minecraft.'
+    dependsOn tasks.named('compileSmokeTestJava')
+    classpath = sourceSets.smokeTest.runtimeClasspath
+    mainClass = 'com.xxttcrystal.cube_magic_content.smoke.DragonClawGeometryCheck'
+}
+
+tasks.register('checkDragonPower', JavaExec) {
+    group = 'verification'
+    description = 'Checks Dragon Power release rules, timing, damage scaling and animation assets offline.'
+    dependsOn tasks.named('smokeTestClasses')
+    classpath = sourceSets.smokeTest.runtimeClasspath
+    mainClass = 'com.xxttcrystal.cube_magic_content.smoke.DragonPowerCheck'
+}

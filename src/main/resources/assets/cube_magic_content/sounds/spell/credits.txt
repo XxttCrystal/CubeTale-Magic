@@ -1,0 +1,3 @@
+life_bloom_*.ogg: arranged from FluidR3 GM SoundFont samples by Frank Wen,
+via gleitz/midi-js-soundfonts (https://github.com/gleitz/midi-js-soundfonts),
+licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/us/).

@@ -1,0 +1,58 @@
+{
+  "length": 10,
+  "fade_in": 1,
+  "fade_out": 5,
+  "bones": {
+    "main_arm": {
+      "follow_pitch": true,
+      "follow_yaw": true,
+      "keyframes": [
+        {"tick": 0, "rotation": [-116, 12, -8], "position": [0, -0.5, 0]},
+        {"tick": 3, "rotation": [-62, -10, 6], "position": [0, 0.5, -1.8], "easing": "ease_in"},
+        {"tick": 5.5, "rotation": [-58, -12, 8], "position": [0, 0.5, -1.6]},
+        {"tick": 10, "rotation": [-72, -6, 2], "position": [0, 0, -0.4], "easing": "ease_in_out"}
+      ]
+    },
+    "off_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-18, 16, -12], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [22, 10, -20], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 10, "rotation": [8, 4, -8], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "body": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-2, 0, 0], "position": [0, 0, 0]},
+        {"tick": 3, "rotation": [8, 0, 0], "position": [0, 0, 0], "easing": "ease_in"},
+        {"tick": 5.5, "rotation": [7, 0, 0], "position": [0, 0, 0]},
+        {"tick": 10, "rotation": [2, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "right_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, -0.419]},
+        {"tick": 3, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in"},
+        {"tick": 5.5, "rotation": [0, 0, 0], "position": [0, 0, 1.462]},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 0.419], "easing": "ease_in_out"}
+      ]
+    },
+    "left_leg": {
+      "keyframes": [
+        {"tick": 0, "rotation": [0, 0, 0], "position": [0, 0, -0.419]},
+        {"tick": 3, "rotation": [0, 0, 0], "position": [0, 0, 1.67], "easing": "ease_in"},
+        {"tick": 5.5, "rotation": [0, 0, 0], "position": [0, 0, 1.462]},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 0.419], "easing": "ease_in_out"}
+      ]
+    }
+  },
+  "first_person": {
+    "main_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [14, -6, -8], "position": [0.04, 0.14, -0.04]},
+        {"tick": 3, "rotation": [-18, 8, 10], "position": [-0.1, -0.14, -0.34], "easing": "ease_in"},
+        {"tick": 5.5, "rotation": [-16, 8, 8], "position": [-0.09, -0.12, -0.3]},
+        {"tick": 10, "rotation": [0, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    }
+  }
+}

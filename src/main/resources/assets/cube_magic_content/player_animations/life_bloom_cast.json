@@ -1,0 +1,33 @@
+{
+  "length": 14,
+  "fade_in": 0,
+  "fade_out": 8,
+  "bones": {
+    "main_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-38, -26, -4], "position": [0, 0, 0]},
+        {"tick": 4, "rotation": [-112, 16, -20], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 6, "rotation": [-118, 20, -26], "position": [0, 0, 0]},
+        {"tick": 14, "rotation": [-110, 16, -20], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    },
+    "off_arm": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-38, 26, 4], "position": [0, 0, 0]},
+        {"tick": 4, "rotation": [-112, -16, 20], "position": [0, 0, 0], "easing": "ease_out"},
+        {"tick": 6, "rotation": [-118, -20, 26], "position": [0, 0, 0]},
+        {"tick": 14, "rotation": [-110, -16, 20], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    }
+  },
+  "first_person": {
+    "main_hand": {
+      "keyframes": [
+        {"tick": 0, "rotation": [-6, 6, 0], "position": [-0.16, -0.08, 0.02]},
+        {"tick": 4, "rotation": [14, -14, 0], "position": [0.06, 0.16, -0.2], "easing": "ease_out"},
+        {"tick": 6, "rotation": [16, -16, 0], "position": [0.08, 0.18, -0.22]},
+        {"tick": 14, "rotation": [0, 0, 0], "position": [0, 0, 0], "easing": "ease_in_out"}
+      ]
+    }
+  }
+}

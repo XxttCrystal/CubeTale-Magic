@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "fall_death": {
+      "trigger": "cube_tale_magic_lib:player_death",
+      "conditions": {
+        "damage_type": "minecraft:fall"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "bare_hand_kill": {
+      "trigger": "cube_tale_magic_lib:melee_kill",
+      "conditions": {
+        "empty_hand": true,
+        "enemy": true
+      }
+    }
+  }
+}

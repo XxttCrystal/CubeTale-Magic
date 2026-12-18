@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "cube_magic_content_smoke"
+version = "0.0.0"
+displayName = "方块传说魔法 Development Smoke Test"
+description = "Development-only integrated-client verification of the content spells. Never distribute."
+
+[[dependencies.cube_magic_content_smoke]]
+modId = "cube_magic_content"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.cube_magic_content_smoke]]
+modId = "cube_tale_magic_lib"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"

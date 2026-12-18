@@ -1,0 +1,8 @@
+{
+  "criteria": {
+    "diamond_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "minecraft:diamond_pickaxe"}]}
+    }
+  }
+}

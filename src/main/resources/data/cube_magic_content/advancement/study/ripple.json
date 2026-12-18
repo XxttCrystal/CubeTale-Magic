@@ -1,0 +1,12 @@
+{
+  "criteria": {
+    "water_bucket": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": "minecraft:water_bucket" }
+        ]
+      }
+    }
+  }
+}

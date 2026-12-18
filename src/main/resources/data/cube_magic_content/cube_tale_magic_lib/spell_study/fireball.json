@@ -1,0 +1,17 @@
+{
+  "spell": "cube_magic_content:fireball",
+  "page": "cube_magic_content:novice",
+  "x": 1,
+  "y": 0,
+  "parents": [
+    "cube_magic_content:magic_missile"
+  ],
+  "requirement": "cube_magic_content:study/fireball",
+  "also_on": [
+    {
+      "page": "cube_magic_content:sea_of_fire",
+      "x": 0,
+      "y": 0
+    }
+  ]
+}

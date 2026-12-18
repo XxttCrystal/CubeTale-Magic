@@ -1,0 +1,10 @@
+{
+  "spell": "cube_magic_content:gale_lightning",
+  "page": "cube_magic_content:thunder_punishment",
+  "x": 50,
+  "y": 0,
+  "parents": [
+    "cube_magic_content:thunder_rush_fists"
+  ],
+  "requirement": "cube_magic_content:study/gale_lightning"
+}

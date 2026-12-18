@@ -1,0 +1,8 @@
+{
+  "spell": "cube_magic_content:orbiting_swords",
+  "page": "cube_magic_content:metal",
+  "x": 0,
+  "y": 0,
+  "parents": [],
+  "requirement": "cube_magic_content:study/orbiting_swords"
+}

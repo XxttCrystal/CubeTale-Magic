@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "lightning_totem_survival": {
+      "trigger": "cube_tale_magic_lib:damage_totem_survival",
+      "conditions": {
+        "damage_types": [
+          "minecraft:lightning_bolt",
+          "cube_tale_magic_lib:lightning"
+        ],
+        "damage_over": 10.0
+      }
+    }
+  }
+}

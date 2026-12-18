@@ -1,0 +1,215 @@
+{
+  "spell.thunder_rush_fists.punch": {
+    "subtitle": "subtitles.cube_magic_content.spell.thunder_rush_fists.punch",
+    "sounds": [
+      "cube_magic_content:spell/thunder_fist_hit_1",
+      "cube_magic_content:spell/thunder_fist_hit_2",
+      "cube_magic_content:spell/thunder_fist_hit_3"
+    ]
+  },
+  "spell.life_bloom.chant": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.chant",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_chant"
+    ]
+  },
+  "spell.life_bloom.create": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.create",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_create"
+    ]
+  },
+  "spell.life_bloom.melody_00": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_00"
+    ]
+  },
+  "spell.life_bloom.melody_01": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_01"
+    ]
+  },
+  "spell.life_bloom.melody_02": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_02"
+    ]
+  },
+  "spell.life_bloom.melody_03": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_03"
+    ]
+  },
+  "spell.life_bloom.melody_04": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_04"
+    ]
+  },
+  "spell.life_bloom.melody_05": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_05"
+    ]
+  },
+  "spell.life_bloom.melody_06": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_06"
+    ]
+  },
+  "spell.life_bloom.melody_07": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_07"
+    ]
+  },
+  "spell.life_bloom.melody_08": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_08"
+    ]
+  },
+  "spell.life_bloom.melody_09": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_09"
+    ]
+  },
+  "spell.life_bloom.melody_10": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_10"
+    ]
+  },
+  "spell.life_bloom.melody_11": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_11"
+    ]
+  },
+  "spell.life_bloom.melody_12": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_12"
+    ]
+  },
+  "spell.life_bloom.melody_13": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_13"
+    ]
+  },
+  "spell.life_bloom.melody_14": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_14"
+    ]
+  },
+  "spell.life_bloom.melody_15": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.pulse",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_melody_15"
+    ]
+  },
+  "spell.life_bloom.heal_0": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.heal",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_heal_0"
+    ]
+  },
+  "spell.life_bloom.heal_1": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.heal",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_heal_1"
+    ]
+  },
+  "spell.life_bloom.heal_2": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.heal",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_heal_2"
+    ]
+  },
+  "spell.life_bloom.heal_3": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.heal",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_heal_3"
+    ]
+  },
+  "spell.life_bloom.attack_0": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.attack",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_attack_0"
+    ]
+  },
+  "spell.life_bloom.attack_1": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.attack",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_attack_1"
+    ]
+  },
+  "spell.life_bloom.attack_2": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.attack",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_attack_2"
+    ]
+  },
+  "spell.life_bloom.attack_3": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.attack",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_attack_3"
+    ]
+  },
+  "spell.life_bloom.disappear": {
+    "subtitle": "subtitles.cube_magic_content.spell.life_bloom.disappear",
+    "sounds": [
+      "cube_magic_content:spell/life_bloom_disappear"
+    ]
+  },
+  "spell.domain_suppression.chant": {
+    "subtitle": "subtitles.cube_magic_content.spell.domain_suppression.chant",
+    "sounds": [
+      "cube_magic_content:spell/domain_suppression_chant"
+    ]
+  },
+  "spell.domain_suppression.inside": {
+    "subtitle": "subtitles.cube_magic_content.spell.domain_suppression.inside",
+    "sounds": [
+      {
+        "name": "cube_magic_content:spell/domain_suppression_inside",
+        "stream": true
+      }
+    ]
+  },
+  "spell.domain_suppression.outside": {
+    "subtitle": "subtitles.cube_magic_content.spell.domain_suppression.outside",
+    "sounds": [
+      {
+        "name": "cube_magic_content:spell/domain_suppression_outside",
+        "stream": true,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "spell.fire_domain.chant": {
+    "subtitle": "subtitles.cube_magic_content.spell.fire_domain.chant",
+    "sounds": [
+      "cube_magic_content:spell/fire_domain_chant"
+    ]
+  },
+  "spell.fire_domain.form_one": {
+    "subtitle": "subtitles.cube_magic_content.spell.fire_domain.form_one",
+    "sounds": [
+      "cube_magic_content:spell/fire_domain_form_one"
+    ]
+  },
+  "spell.fire_domain.form_two": {
+    "subtitle": "subtitles.cube_magic_content.spell.fire_domain.form_two",
+    "sounds": [
+      "cube_magic_content:spell/fire_domain_form_two"
+    ]
+  }
+}
