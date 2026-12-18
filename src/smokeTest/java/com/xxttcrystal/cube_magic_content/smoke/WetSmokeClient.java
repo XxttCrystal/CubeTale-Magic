@@ -216,15 +216,15 @@ public final class WetSmokeClient {
             ProjectileCombat.capture(projectile);
             var source = player.damageSources().fireball(projectile, player);
             hit(wet, source, 10);
-            // Only the remaining original fire hit is direct: (10 * .5 + 2) * 2 + 10 * .5 * 1.25.
-            close("direct fireball only applies projectile bonus and critical to the fire half", 100 - wet.getHealth(), 20.25);
+            // Only the remaining original fire hit is direct: (10 * .5 * 2) * 2 + 10 * .5 * 1.25.
+            close("direct fireball only applies projectile bonus and critical to the fire half", 100 - wet.getHealth(), 26.25);
             close("direct fireball grants life steal once rather than per component", player.getHealth(), 83);
-            splitPosts("direct projectile evaporation", 14, 6.25);
+            splitPosts("direct projectile evaporation", 20, 6.25);
             check("both fireball components retain projectile and owner", posts.size() == 2 && posts.stream().allMatch(event ->
                     event.getSource().getDirectEntity() == projectile && event.getSource().getEntity() == player), posts);
             close("projectile bonus and critical do not enlarge lifetime cost", duration(wet), 460);
-            set(player, "projectile_damage_bonus", 0); set(player, "crit_chance", 0);
-            set(player, "crit_damage_multiplier", 1); set(player, "life_steal", 0);
+            set(player, "projectile_damage_bonus", 1); set(player, "crit_chance", 0);
+            set(player, "crit_damage_multiplier", 1.5); set(player, "life_steal", 0);
             player.setHealth(100);
         });
         once("immunity and hurt cooldown", () -> {

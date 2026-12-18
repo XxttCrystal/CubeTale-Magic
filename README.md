@@ -6,7 +6,7 @@ Minecraft **1.21.1** · NeoForge **21.1.264** · Java **21**
 
 在 [Core](https://github.com/XxttCrystal/CubeTale-Core) 上实现可学习的法术、领域、射弹和训练假人。可以从火球术试起，再用环绕飞剑、生命绽放与地震观察不同的目标判定和持续效果。
 
-**0.1.1** · `cube_magic_content` · 必需 Core 0.1.10 及其前置 Curios
+**0.1.2** · `cube_magic_content` · 必需 Core 0.1.11 及其前置 Curios
 
 ## 第一次施法
 
@@ -31,7 +31,7 @@ cd CubeTale/Core
 
 Windows PowerShell 中将 `./gradlew` 换成 `.\gradlew.bat`。在同一目录运行 `./gradlew -PcubeTaleSuite exportPlayableMods` 可导出包含联动的 12 个 JAR。运行 `exportMinimumMods` 可另取最低配置。
 
-产物为 `Magic/build/libs/cube_magic_content-0.1.1.jar`。开发客户端可运行 `./gradlew -PcubeTaleSuite :content:runClient`。
+产物为 `Magic/build/libs/cube_magic_content-0.1.2.jar`。开发客户端可运行 `./gradlew -PcubeTaleSuite :content:runClient`。
 
 ## 音色署名
 

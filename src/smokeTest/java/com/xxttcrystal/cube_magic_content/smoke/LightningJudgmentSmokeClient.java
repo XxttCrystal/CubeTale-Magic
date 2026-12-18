@@ -341,7 +341,7 @@ public final class LightningJudgmentSmokeClient {
         player.getAttribute(ModAttributes.get("lightning_power")).setBaseValue(1);
         player.getAttribute(ModAttributes.get("critical_health")).setBaseValue(0);
         player.getAttribute(ModAttributes.get("crit_chance")).setBaseValue(0);
-        player.getAttribute(ModAttributes.get("crit_damage_multiplier")).setBaseValue(1);
+        player.getAttribute(ModAttributes.get("crit_damage_multiplier")).setBaseValue(1.5);
         player.getAttribute(ModAttributes.get("life_steal")).setBaseValue(0);
         Mana.set(player, 1000);
         hits.clear();
